@@ -20,7 +20,6 @@ class UserController extends Controller
 
     public function create()
     {
-
         $roles = Role::all();
         return view('admin.users.create', ['roles' => $roles]);
     }
@@ -39,5 +38,19 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         dd($user);
+    }
+    public function edit($id)
+    {
+        $user = User::findOrFail($id);
+        $roles = Role::all();
+        return view('admin.users.edit', compact('user','roles'));
+    }
+    public function update(UserRequest $request, $id)
+    {
+        $data = $request->validated();
+        $user = User::findOrFail($id);
+        $user->update($data);
+        $user->assignRole($data['role']);
+        return to_route('users.index');
     }
 }

@@ -72,9 +72,24 @@
               [
                   'label' => __('admin.users_create'),
                   'route' => 'users.create',
-                  'active' => 'user.create',
+                  'active' => 'users.create',
               ],
           ]" />
+          @can('blogs-create')
+              <x-admin.sidebar-group :title="__('Blogs')" icon="bx bx-layout" :items="[
+              [
+                  'label' => __('Show Blogs'),
+                  'route' => 'blogs.index',
+                  'active' => 'blogs.index',
+              ],
+              [
+                  'label' => __('Create a Blog'),
+                  'route' => 'blogs.create',
+                  'active' => 'blogs.create',
+              ],
+          ]" />
+          @endcan
+          
 
       </ul>
   </aside>

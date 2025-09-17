@@ -29,7 +29,7 @@
                                     <td>{{ $user->email }}</td>
                                     <td>
                                         <span class="badge bg-info text-dark">
-                                            {{ $user->roles->pluck('name') ?? 'N/A' }}
+                                            {{ trim($user->roles->pluck('name'),'[""]') ?? 'N/A' }}
                                         </span>
                                     </td>
                                     <td class="text-center">
